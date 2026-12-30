@@ -94,7 +94,18 @@
     <section class="panel panel--setup" aria-labelledby="setup-heading">
       <div class="setup-header">
         <h1 class="panel-title" id="setup-heading">Set up digital cards</h1>
-        <p class="panel-sub" id="setup-stock-sub">Enter the recipient name and select the items needed.</p>
+        <p class="panel-sub">Enter the recipient name and select the items needed.</p>
+      </div>
+
+      <div class="gen-counter" id="gen-counter" aria-live="polite">
+        <div class="gen-counter-top">
+          <span class="gen-counter-label">Generations remaining</span>
+          <span class="gen-counter-value"><strong id="gen-remaining">50</strong> / <span id="gen-total">50</span></span>
+        </div>
+        <div class="gen-counter-bar" aria-hidden="true">
+          <div class="gen-counter-fill" id="gen-bar-fill" style="width: 100%"></div>
+        </div>
+        <div class="gen-counter-sub" id="setup-stock-sub">150 travel cards &middot; 50 vouchers available</div>
       </div>
 
       <div class="error-msg is-hidden" id="setup-error" role="alert"></div>
