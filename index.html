@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TfW — Digital Travel Cards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- MINIMAL HEADER (shown after login on Steps 2 & 3) -->
+  <header class="app-topbar no-print is-hidden" id="app-topbar">
+    <div class="app-topbar-inner">
+      <div class="app-brand">
+        <svg class="app-brand-logo" viewBox="0 0 52 52" aria-label="Transport for Wales">
+          <use href="#tfw-logo-full"/>
+        </svg>
+        <span class="app-brand-title">Digital Travel Cards</span>
+      </div>
+      <div class="app-topbar-right">
+        <span class="app-user-label" id="topbar-username"></span>
+        <button type="button" class="btn btn--outline" id="btn-signout">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       STEP 1 — LOG IN (Minimal Black & White)
+       ======================================================================= -->
+  <main class="screen-center no-print" id="step-login">
+    <section class="panel panel--login" aria-labelledby="login-heading">
+      <div class="login-logo-wrap">
+        <svg class="login-logo" viewBox="0 0 52 52" role="img" aria-label="Transport for Wales">
+          <use href="#tfw-logo-full"/>
+        </svg>
+        <h1 class="panel-title" id="login-heading">Sign in</h1>
+        <p class="panel-sub">Digital Travel Cards</p>
+      </div>
+
+      <div class="error-msg is-hidden" id="login-error" role="alert"></div>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label-text" for="input-username">Username</label>
+          </div>
+          <div class="text-input-wrap">
+            <input
+              type="text"
+              id="input-username"
+              name="username"
+              class="text-input"
+              placeholder="Username"
+              autocomplete="username"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label-text" for="input-password">Password</label>
+          </div>
+          <div class="text-input-wrap">
+            <input
+              type="password"
+              id="input-password"
+              name="password"
+              class="text-input text-input--password"
+              placeholder="Password"
+              autocomplete="current-password"
+              required
+            >
+            <button type="button" class="pw-toggle" id="btn-toggle-password" aria-label="Show password">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn--primary" id="btn-login-submit">Log in</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       STEP 2 — SET UP DIGITAL CARDS (Minimal Black & White)
+       ======================================================================= -->
+  <main class="screen-center screen-center--with-bar no-print is-hidden" id="step-setup">
+    <section class="panel panel--setup" aria-labelledby="setup-heading">
+      <div class="setup-header">
+        <h1 class="panel-title" id="setup-heading">Set up digital cards</h1>
+        <p class="panel-sub" id="setup-stock-sub">Enter the recipient name and select the items needed.</p>
+      </div>
+
+      <div class="error-msg is-hidden" id="setup-error" role="alert"></div>
+
+      <form id="setup-form" novalidate>
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label-text" for="input-recipient-name">Name</label>
+          </div>
+          <input
+            type="text"
+            id="input-recipient-name"
+            name="recipientName"
+            class="text-input"
+            placeholder="e.g. Millie"
+            autocomplete="off"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <span class="field-label-text">Cards &amp; Vouchers</span>
+            <button type="button" class="link-btn" id="btn-toggle-all">Clear all</button>
+          </div>
+
+          <div class="check-list">
+            <label class="check-row is-checked" for="chk-card1">
+              <span class="check-row-left">
+                <input type="checkbox" id="chk-card1" name="card1" checked>
+                <span class="check-row-title">Card 1</span>
+              </span>
+              <span class="check-row-sub">Travel Card</span>
+            </label>
+
+            <label class="check-row is-checked" for="chk-card2">
+              <span class="check-row-left">
+                <input type="checkbox" id="chk-card2" name="card2" checked>
+                <span class="check-row-title">Card 2</span>
+              </span>
+              <span class="check-row-sub">Travel Card</span>
+            </label>
+
+            <label class="check-row is-checked" for="chk-card3">
+              <span class="check-row-left">
+                <input type="checkbox" id="chk-card3" name="card3" checked>
+                <span class="check-row-title">Card 3</span>
+              </span>
+              <span class="check-row-sub">Travel Card</span>
+            </label>
+
+            <label class="check-row is-checked" for="chk-voucher">
+              <span class="check-row-left">
+                <input type="checkbox" id="chk-voucher" name="voucher" checked>
+                <span class="check-row-title">Voucher</span>
+              </span>
+              <span class="check-row-sub">&pound;10 Voucher</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn--primary" id="btn-generate">Generate</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       LOADING OVERLAY — ACTUAL TfW T LOGO WITH RED LINE GOING AROUND THE T
+       ======================================================================= -->
+  <div class="loading-overlay no-print is-hidden" id="loading-overlay" role="status" aria-live="polite">
+    <div class="tfw-loader" aria-hidden="true">
+      <svg class="tfw-loader-ring" viewBox="0 0 96 96">
+        <circle class="tfw-loader-track" cx="48" cy="48" r="44"/>
+        <circle class="tfw-loader-redline" cx="48" cy="48" r="44"/>
+      </svg>
+      <svg class="tfw-loader-stripes" viewBox="0 0 52 52">
+        <use href="#tfw-logo-stripes"/>
+      </svg>
+    </div>
+    <div class="loading-text" id="loading-status">Generating&hellip;</div>
+  </div>
+
+  <!-- =======================================================================
+       STEP 3 — POPULATED TWO-PAGE A4 LETTER
+       ======================================================================= -->
+  <section class="is-hidden" id="step-letter">
+    <div class="result-bar no-print">
+      <div class="result-bar-inner">
+        <div class="result-bar-group">
+          <button type="button" class="btn btn--outline" id="btn-back-setup">&larr; Back</button>
+          <span class="result-meta">
+            <strong id="result-recipient-label"></strong> &middot; <span id="result-allocation-label"></span>
+          </span>
+        </div>
+        <div class="result-bar-group">
+          <button type="button" class="btn btn--solid-sm" id="btn-print-letter">Save PDF</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="letter-stage">
+      <!-- PAGE 1 — ENGLISH LETTER & FRONT OF CARDS -->
+      <article class="page page-english" id="page-1">
+        <svg class="robin-art" viewBox="0 0 511 210" aria-hidden="true">
+          <use href="#robin-branch"/>
+        </svg>
+
+        <div class="letter-card">
+          <div class="hero-pill">
+            <h1>GIVE THE GIFT OF TRAVEL<br>THIS CHRISTMAS</h1>
+          </div>
+
+          <div class="letter-columns">
+            <div class="col-left">
+              <div class="greeting">Shwmae <span class="recipient-name" data-letter-name></span></div>
+
+              <p>Da iawn on all of your hard work this year.</p>
+              <p>To say diolch, we&rsquo;re giving you three free travel cards and a &pound;10 travel voucher to share with your friends and family.</p>
+
+              <h2>What do I need to know?</h2>
+              <ul class="letter-list">
+                <li>Each free travel card includes one free Adult or Child Single or Return Advance ticket, perfect for longer journeys on our network.</li>
+                <li>The &pound;10 travel voucher is for shorter journeys and can be used for any fare.</li>
+                <li>The free travel cards and voucher can be redeemed on our app or website only. Each has a unique code and pin.</li>
+                <li>To redeem a free travel card, select &lsquo;Add Promo code&rsquo; when adding your journey details.</li>
+                <li>To redeem the voucher, add the code when paying (the discount won&rsquo;t show right away).</li>
+              </ul>
+            </div>
+
+            <div class="col-right">
+              <ul class="letter-list">
+                <li>The free travel cards and voucher can be used for TfW services only.</li>
+                <li>Travel is valid 27 December 2026 &ndash; 19 March 2027. You can book from 15 December.</li>
+              </ul>
+
+              <p>Full terms and conditions are available at:</p>
+              <span class="terms-url">www.tfw.wales/terms-and-conditions</span>
+
+              <h2>Need some help?</h2>
+              <p>If your friend or family member doesn&rsquo;t book online, you can book for them and choose postal delivery or collection from a station ticket machine by selecting &lsquo;Ticket on Departure&rsquo;.</p>
+              <p>If you have any problems with your codes, email <span class="email-bold">Free.TravelScheme@tfw.wales</span> and we&rsquo;ll sort it out.</p>
+              <p>We hope you enjoy sharing the gift of travel this Christmas.</p>
+              <p class="signoff">Nadolig Llawen from everyone at TfW.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cards-grid">
+          <div class="travel-card" id="front-card1">
+            <div class="card-header card-header--red">
+              <span class="card-header-cy">CERDYN TEITHIO</span>
+              <span class="card-header-en">TRAVEL CARD</span>
+            </div>
+            <div class="card-body-standard">
+              <div class="field-label">
+                <span class="label-primary">Cod</span>
+                <span class="label-secondary">Code</span>
+              </div>
+              <div class="field-value">FreeTravel100</div>
+              <div class="card-h-divider"></div>
+              <div class="field-label"><span class="label-primary">PIN</span></div>
+              <div class="field-value pin-value" id="pin-card1"></div>
+            </div>
+            <div class="card-track-wrap">
+              <svg class="card-track-svg" viewBox="0 0 398 34" aria-hidden="true"><use href="#tfw-track"/></svg>
+            </div>
+          </div>
+
+          <div class="travel-card" id="front-card2">
+            <div class="card-header card-header--red">
+              <span class="card-header-cy">CERDYN TEITHIO</span>
+              <span class="card-header-en">TRAVEL CARD</span>
+            </div>
+            <div class="card-body-standard">
+              <div class="field-label">
+                <span class="label-primary">Cod</span>
+                <span class="label-secondary">Code</span>
+              </div>
+              <div class="field-value">FreeTravel100</div>
+              <div class="card-h-divider"></div>
+              <div class="field-label"><span class="label-primary">PIN</span></div>
+              <div class="field-value pin-value" id="pin-card2"></div>
+            </div>
+            <div class="card-track-wrap">
+              <svg class="card-track-svg" viewBox="0 0 398 34" aria-hidden="true"><use href="#tfw-track"/></svg>
+            </div>
+          </div>
+
+          <div class="travel-card" id="front-card3">
+            <div class="card-header card-header--red">
+              <span class="card-header-cy">CERDYN TEITHIO</span>
+              <span class="card-header-en">TRAVEL CARD</span>
+            </div>
+            <div class="card-body-standard">
+              <div class="field-label">
+                <span class="label-primary">Cod</span>
+                <span class="label-secondary">Code</span>
+              </div>
+              <div class="field-value">FreeTravel100</div>
+              <div class="card-h-divider"></div>
+              <div class="field-label"><span class="label-primary">PIN</span></div>
+              <div class="field-value pin-value" id="pin-card3"></div>
+            </div>
+            <div class="card-track-wrap">
+              <svg class="card-track-svg" viewBox="0 0 398 34" aria-hidden="true"><use href="#tfw-track"/></svg>
+            </div>
+          </div>
+
+          <div class="travel-card" id="front-voucher">
+            <div class="card-header card-header--slate">
+              <span class="card-header-cy">TALEB TEITHIO</span>
+              <span class="card-header-en">TRAVEL VOUCHER</span>
+            </div>
+            <div class="card-body-voucher">
+              <div class="voucher-left">
+                <div class="voucher-welsh-top">Teithio ar y<br>rheilffordd gwerth</div>
+                <div class="voucher-amount-pill">&pound;10</div>
+                <div class="voucher-eng-sub">off rail travel*</div>
+                <div class="voucher-footnote">*gweler y cefn am fanylion</div>
+              </div>
+              <div class="voucher-v-divider"></div>
+              <div class="voucher-right">
+                <div class="field-label">
+                  <span class="label-primary">Cod</span>
+                  <span class="label-secondary">Code</span>
+                </div>
+                <div class="field-value">FreeVoucher10</div>
+                <div class="card-h-divider"></div>
+                <div class="field-label"><span class="label-primary">PIN</span></div>
+                <div class="field-value pin-value" id="pin-voucher"></div>
+              </div>
+            </div>
+            <div class="card-track-wrap">
+              <svg class="card-track-svg" viewBox="0 0 398 34" aria-hidden="true"><use href="#tfw-track"/></svg>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PAGE 2 — WELSH LETTER & BACK OF CARDS (DUPLEX FLIP) -->
+      <article class="page page-welsh" id="page-2">
+        <svg class="robin-art" viewBox="0 0 511 210" aria-hidden="true">
+          <use href="#robin-branch"/>
+        </svg>
+
+        <div class="letter-card">
+          <div class="hero-pill">
+            <h1>RHANNWCH DAITH Y<br>NADOLIG HWN</h1>
+          </div>
+
+          <div class="letter-columns">
+            <div class="col-left">
+              <div class="greeting">Annwyl <span class="recipient-name" data-letter-name></span></div>
+
+              <p>Da iawn am eich holl waith caled eleni.</p>
+              <p>Er mwyn dangos ein gwerthfawrogiad, rydym yn rhoi tri cherdyn teithio am ddim a thaleb daithio &pound;10 i chi i&rsquo;w rhannu gyda&rsquo;ch ffrindiau a&rsquo;ch teulu.</p>
+
+              <h2>Beth sydd angen ei wybod?</h2>
+              <ul class="letter-list">
+                <li>Mae pob cerdyn teithio yn cynnwys un tocyn Sengl neu Ddychwel Ymlaen Llaw am ddim i Oedolyn neu Blentyn, perffaith ar gyfer teithiau hirach ar ein rhwydwaith.</li>
+                <li>Mae&rsquo;r daleb deithio &pound;10 ar gyfer teithiau byrrach a gellir ei defnyddio ar gyfer unrhyw docyn.</li>
+                <li>Dim ond ar ein ap neu wefan y gellir defnyddio&rsquo;r cardiau teithio a&rsquo;r daleb. Mae gan bob un god a PIN unigryw.</li>
+                <li>I ddefnyddio&rsquo;r cerdyn teithio am ddim, dewiswch &lsquo;Ychwanegu cod promo&rsquo; wrth ychwanegu manylion eich taith.</li>
+                <li>I ddefnyddio&rsquo;r daleb, ychwanegwch y cod wrth dalu (ni fydd y gostyngiad yn ymddangos ar unwaith).</li>
+              </ul>
+            </div>
+
+            <div class="col-right">
+              <ul class="letter-list">
+                <li>Dim ond ar wasanaethau TrC y gellir defnyddio&rsquo;r cardiau teithio a&rsquo;r daleb.</li>
+                <li>Mae teithio&rsquo;n ddilys 27 Rhagfyr 2026 &ndash; 19 Mawrth 2027. Gallwch archebu o 15 Rhagfyr.</li>
+              </ul>
+
+              <p>Mae telerau ac amodau llawn ar gael ar:</p>
+              <span class="terms-url">www.trc.cymru/telerau-ac-amodau</span>
+
+              <h2>Angen rhywfaint o help?</h2>
+              <p>Os nad yw eich ffrind neu aelod o&rsquo;ch teulu yn gallu archebu ar-lein, gallwch archebu ar eu rhan a dewis danfoniad drwy&rsquo;r post neu gasglu o beiriant tocynnau mewn gorsaf drwy ddewis &lsquo;Tocyn wrth Ymadael&rsquo;.</p>
+              <p>Os oes gennych unrhyw broblemau gyda&rsquo;ch codau, anfonwch e-bost at <span class="email-bold">Free.TravelScheme@tfw.wales</span> a byddwn yn ei ddatrys.</p>
+              <p>Gobeithiwn y byddwch yn mwynhau rhannu&rsquo;r rhodd o deithio y Nadolig hwn.</p>
+              <p class="signoff">Nadolig Llawen gan bawb yn TrC.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cards-grid">
+          <div class="travel-card" id="back-card2">
+            <div class="card-header card-header--red">
+              <span class="card-header-cy">CERDYN TEITHIO</span>
+              <span class="card-header-en">TRAVEL CARD</span>
+            </div>
+            <div class="card-body-back">
+              <div class="qr-col qr-col--left">
+                <svg class="qr-svg" viewBox="0 0 33 33" role="img" aria-label="QR code for trc.cymru/cynllun-teithio-am-ddim-yr-wyl"><use href="#qr-cy"/></svg>
+                <div class="qr-heading">Sganiwch ar gyfer telerau ac amodau</div>
+                <div class="qr-url">trc.cymru/<br>cynllun-teithio-am-ddim-yr-wyl</div>
+              </div>
+              <div class="back-v-divider"></div>
+              <div class="qr-col qr-col--right">
+                <svg class="qr-svg" viewBox="0 0 33 33" role="img" aria-label="QR code for tfw.wales/festive-free-travel-scheme"><use href="#qr-en"/></svg>
+                <div class="qr-heading">Scan for how to use / terms and conditions</div>
+                <div class="qr-url">tfw.wales/<br>festive-free-travel-scheme</div>
+              </div>
+            </div>
+            <div class="card-track-wrap">
+              <svg class="card-track-svg" viewBox="0 0 398 34" aria-hidden="true"><use href="#tfw-track"/></svg>
+            </div>
+          </div>
+
+          <div class="travel-card" id="back-card1">
+            <div class="card-header card-header--red">
+              <span class="card-header-cy">CERDYN TEITHIO</span>
+              <span class="card-header-en">TRAVEL CARD</span>
+            </div>
+            <div class="card-body-back">
+              <div class="qr-col qr-col--left">
+                <svg class="qr-svg" viewBox="0 0 33 33" role="img" aria-label="QR code for trc.cymru/cynllun-teithio-am-ddim-yr-wyl"><use href="#qr-cy"/></svg>
+                <div class="qr-heading">Sganiwch ar gyfer telerau ac amodau</div>
+                <div class="qr-url">trc.cymru/<br>cynllun-teithio-am-ddim-yr-wyl</div>
+              </div>
+              <div class="back-v-divider"></div>
+              <div class="qr-col qr-col--right">
+                <svg class="qr-svg" viewBox="0 0 33 33" role="img" aria-label="QR code for tfw.wales/festive-free-travel-scheme"><use href="#qr-en"/></svg>
+                <div class="qr-heading">Scan for how to use / terms and conditions</div>
+                <div class="qr-url">tfw.wales/<br>festive-free-travel-scheme</div>
+              </div>
+            </div>
+            <div class="card-track-wrap">
+              <svg class="card-track-svg" viewBox="0 0 398 34" aria-hidden="true"><use href="#tfw-track"/></svg>
+            </div>
+          </div>
+
+          <div class="travel-card" id="back-voucher">
+            <div class="card-header card-header--slate">
+              <span class="card-header-cy">TALEB TEITHIO</span>
+              <span class="card-header-en">TRAVEL VOUCHER</span>
+            </div>
+            <div class="card-body-back">
+              <div class="qr-col qr-col--left">
+                <svg class="qr-svg" viewBox="0 0 33 33" role="img" aria-label="QR code for trc.cymru/cynllun-teithio-am-ddim-yr-wyl"><use href="#qr-cy"/></svg>
+                <div class="qr-heading">Sganiwch ar gyfer telerau ac amodau</div>
+                <div class="qr-url">trc.cymru/<br>cynllun-teithio-am-ddim-yr-wyl</div>
+              </div>
+              <div class="back-v-divider"></div>
+              <div class="qr-col qr-col--right">
+                <svg class="qr-svg" viewBox="0 0 33 33" role="img" aria-label="QR code for tfw.wales/festive-free-travel-scheme"><use href="#qr-en"/></svg>
+                <div class="qr-heading">Scan for how to use / terms and conditions</div>
+                <div class="qr-url">tfw.wales/<br>festive-free-travel-scheme</div>
+              </div>
+            </div>
+            <div class="card-track-wrap">
+              <svg class="card-track-svg" viewBox="0 0 398 34" aria-hidden="true"><use href="#tfw-track"/></svg>
+            </div>
+          </div>
+
+          <div class="travel-card" id="back-card3">
+            <div class="card-header card-header--red">
+              <span class="card-header-cy">CERDYN TEITHIO</span>
+              <span class="card-header-en">TRAVEL CARD</span>
+            </div>
+            <div class="card-body-back">
+              <div class="qr-col qr-col--left">
+                <svg class="qr-svg" viewBox="0 0 33 33" role="img" aria-label="QR code for trc.cymru/cynllun-teithio-am-ddim-yr-wyl"><use href="#qr-cy"/></svg>
+                <div class="qr-heading">Sganiwch ar gyfer telerau ac amodau</div>
+                <div class="qr-url">trc.cymru/<br>cynllun-teithio-am-ddim-yr-wyl</div>
+              </div>
+              <div class="back-v-divider"></div>
+              <div class="qr-col qr-col--right">
+                <svg class="qr-svg" viewBox="0 0 33 33" role="img" aria-label="QR code for tfw.wales/festive-free-travel-scheme"><use href="#qr-en"/></svg>
+                <div class="qr-heading">Scan for how to use / terms and conditions</div>
+                <div class="qr-url">tfw.wales/<br>festive-free-travel-scheme</div>
+              </div>
+            </div>
+            <div class="card-track-wrap">
+              <svg class="card-track-svg" viewBox="0 0 398 34" aria-hidden="true"><use href="#tfw-track"/></svg>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- REUSABLE VECTOR GRAPHICS -->
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <!-- Official Transport for Wales Roundel Logo (outer circle + 9-stripe T) -->
+      <symbol id="tfw-logo-full" viewBox="0 0 52 52">
+        <g fill="#df0f1a" fill-rule="evenodd" transform="translate(0.18, 0.45)">
+          <path d="M25.812 49.035c-13.219 0-23.973-10.538-23.973-23.49 0-12.952 10.754-23.49 23.973-23.49 13.218 0 23.973 10.538 23.973 23.49 0 12.952-10.755 23.49-23.973 23.49zm0-48.781C11.557.254 0 11.577 0 25.544c0 13.969 11.557 25.292 25.812 25.292s25.812-11.323 25.812-25.291S40.067.254 25.812.254zM13.094 20.312h25.437v-1.744H13.094v1.744zm0-3.488h25.437v-1.745H13.094v1.745zm0-3.489h25.437v-1.744H13.094v1.744zm7.419 10.466h10.599v-1.745h-10.6v1.745zm0 17.442h10.599v-1.745h-10.6v1.745zm0-3.489h10.599V36.01h-10.6v1.744zm0-6.977h10.599v-1.744h-10.6v1.744zm0 3.49h10.599v-1.745h-10.6v1.744zm0-6.978h10.599v-1.744h-10.6v1.744z"/>
+        </g>
+      </symbol>
+
+      <!-- Official Transport for Wales 9-stripe T only (for animated red-ring loader) -->
+      <symbol id="tfw-logo-stripes" viewBox="0 0 52 52">
+        <g fill="#df0f1a" fill-rule="evenodd" transform="translate(0.18, 0.45)">
+          <path d="M13.094 20.312h25.437v-1.744H13.094v1.744zm0-3.488h25.437v-1.745H13.094v1.745zm0-3.489h25.437v-1.744H13.094v1.744zm7.419 10.466h10.599v-1.745h-10.6v1.745zm0 17.442h10.599v-1.745h-10.6v1.745zm0-3.489h10.599V36.01h-10.6v1.744zm0-6.977h10.599v-1.744h-10.6v1.744zm0 3.49h10.599v-1.745h-10.6v1.744zm0-6.978h10.599v-1.744h-10.6v1.744z"/>
+        </g>
+      </symbol>
+
+      <!-- Pine Branch & Robin -->
+      <symbol id="robin-branch" viewBox="0 0 511 210">
+        <g fill="none" stroke-linecap="round">
+    <path d="M82.5,27.7L64.0,26.3M77.3,32.5L76.9,52.4M67.0,42.2L45.1,43.5M61.8,47.0L60.0,69.3M51.7,56.5L29.1,56.5M46.7,61.3L47.9,83.4M36.7,70.8L16.5,69.6M31.8,75.6L31.7,94.6M22.0,85.0L9.0,86.0M113.3,30.0L115.2,46.5M104.0,41.7L84.5,45.8M99.4,47.5L100.2,68.4M90.2,58.8L68.9,61.7M85.7,64.4L89.2,85.2M76.8,75.3L58.0,76.5M72.4,80.7L74.0,98.5M137.8,34.8L140.2,50.8M129.1,46.1L109.6,47.3M124.7,51.7L125.9,72.1M115.8,62.8L96.2,66.0M111.2,68.2L110.5,86.7M102.0,79.0L90.2,79.8M165.8,42.8L149.7,47.4M162.6,49.6L167.8,66.7M156.2,63.1L137.8,71.2M153.0,69.9L157.8,90.2M146.6,83.4L125.8,91.1M143.4,90.2L151.5,111.3M137.1,103.8L115.4,110.2M133.9,110.6L140.6,131.9M127.6,124.1L108.2,132.8M124.5,130.9L129.3,150.7M118.2,144.4L100.6,151.0M115.1,151.2L122.0,168.7M190.5,47.6L174.6,51.7M186.9,54.2L191.7,71.5M179.8,67.4L161.0,75.0M176.3,73.9L180.5,94.6M169.2,87.0L148.7,93.7M165.7,93.5L172.6,113.7M158.6,106.6L139.6,111.3M155.1,113.1L159.8,130.7M148.0,126.0L136.5,130.6M209.6,58.9L193.9,65.9M206.4,65.4L210.6,83.2M199.9,78.4L181.0,85.2M196.7,84.8L204.0,104.3M190.1,97.8L169.4,103.6M186.9,104.2L193.0,124.9M180.2,117.2L160.9,125.4M176.9,123.6L181.3,143.6M170.2,136.6L152.5,142.7M166.8,143.1L172.8,159.9M160.0,156.0L148.0,159.2M234.9,64.2L218.6,68.5M230.4,70.2L231.7,88.2M221.4,82.2L201.9,85.9M216.9,88.1L221.0,108.0M208.1,99.8L187.8,102.2M203.7,105.6L206.3,125.5M194.9,117.1L177.1,121.6M190.6,122.8L191.7,140.0M182.0,134.0L170.4,136.1M264.6,63.4L266.4,79.6M255.8,76.1L237.3,80.4M251.4,82.5L256.1,101.9M242.6,95.0L221.5,98.4M238.2,101.2L241.9,122.5M229.6,113.6L209.4,119.5M225.2,119.8L227.3,140.0M216.6,131.9L198.9,135.8M212.3,138.0L216.4,155.4M290.7,69.1L295.6,84.6M284.3,83.1L266.6,91.4M281.3,90.0L286.5,109.8M275.3,103.8L257.0,111.3M272.5,110.6L279.8,127.5M267.0,124.0L255.9,128.0M314.0,73.2L299.1,77.0M309.1,80.2L310.1,97.7M299.4,93.6L281.9,96.2M294.7,99.9L297.1,115.5M345.4,76.0L330.9,84.5M342.9,83.1L349.0,100.1M337.8,97.1L319.7,106.2M335.3,104.0L345.1,122.8M330.4,117.9L309.9,126.7M328.0,124.8L337.2,145.4M323.2,138.6L303.9,150.2M320.8,145.4L328.6,166.0M316.1,159.0L297.8,168.6M313.8,165.8L323.2,183.0M309.2,179.3L292.1,187.0M307.0,186.0L312.5,197.8M366.2,85.1L349.1,91.1M362.8,91.7L369.4,109.7M356.1,104.7L335.7,110.3M352.8,111.2L358.9,132.1M346.1,124.0L325.3,132.9M342.9,130.5L347.8,152.6M336.3,143.2L315.5,150.5M333.1,149.6L340.5,169.7M326.6,162.2L307.7,167.5M323.4,168.5L328.7,186.5M317.0,181.0L305.0,186.1M387.5,88.8L369.9,92.2M382.7,95.2L386.7,114.0M373.3,107.7L352.4,110.2M368.6,113.9L371.4,135.3M359.2,126.2L338.6,131.3M354.6,132.2L355.8,152.8M345.3,144.2L327.2,147.3M340.6,150.1L343.9,167.7M415.3,85.2L416.8,100.7M403.9,97.3L385.0,97.5M398.2,103.2L398.6,122.7M387.1,114.8L369.3,117.0M381.5,120.5L380.5,136.5M447.4,87.8L450.5,104.5M440.2,101.3L421.5,107.1M436.7,108.0L443.1,127.7M429.6,121.3L407.9,126.4M426.0,127.9L431.5,149.9M419.0,141.1L398.0,149.1M415.4,147.7L419.3,169.2M408.4,160.7L389.2,166.5M405.0,167.1L410.7,185.1M398.0,180.0L385.3,182.9M471.6,88.7L455.6,94.1M468.2,95.4L474.3,112.6M461.5,108.8L441.6,113.9M458.1,115.4L463.7,136.0M451.4,128.5L430.5,136.8M448.0,135.0L452.4,157.3M441.2,147.9L420.0,154.6M437.9,154.4L444.7,174.9M431.1,167.1L411.8,171.7M427.8,173.4L432.3,191.6M421.0,186.0L408.8,190.6M496.4,89.0L480.8,91.5M491.8,95.0L494.7,112.2M482.4,106.9L462.6,108.3M477.7,112.8L479.3,133.2M468.0,124.6L448.3,128.2M463.0,130.5L462.9,149.6M453.1,142.2L436.2,143.8M448.0,148.0L449.3,159.7" stroke="#1e442c" stroke-width="3.2"/>
+    <path d="M87.7,22.9L86.9,39.9M77.3,32.5L57.4,33.2M72.1,37.3L69.9,58.3M61.8,47.0L39.4,46.4M56.8,51.8L57.5,74.4M46.7,61.3L24.6,59.4M41.7,66.1L41.1,87.4M31.8,75.6L12.8,76.5M26.9,80.3L25.2,99.0M113.3,30.0L96.9,33.1M108.6,35.9L109.0,54.3M99.4,47.5L78.6,49.9M94.8,53.2L98.0,74.4M85.7,64.4L64.6,65.3M81.2,69.9L82.8,90.0M72.4,80.7L54.7,83.7M68.0,86.0L68.0,98.4M137.8,34.8L122.1,38.9M133.5,40.5L134.5,58.6M124.7,51.7L104.6,55.0M120.3,57.3L123.5,77.5M111.2,68.2L92.8,69.5M106.6,73.6L107.7,90.6M162.6,49.6L146.0,56.4M159.4,56.3L166.9,73.8M153.0,69.9L133.2,76.6M149.8,76.7L157.0,97.0M143.4,90.2L123.2,100.2M140.2,97.0L146.5,118.8M133.9,110.6L113.3,119.2M130.8,117.3L139.6,137.4M124.5,130.9L105.2,137.6M121.4,137.7L128.0,156.0M115.1,151.2L98.3,159.7M112.0,158.0L115.7,170.5M186.9,54.2L170.2,60.5M183.4,60.8L186.8,79.7M176.3,73.9L156.1,80.0M172.8,80.5L179.3,101.0M165.7,93.5L145.0,98.3M162.2,100.1L167.0,120.0M155.1,113.1L137.9,119.4M151.5,119.5L154.6,137.2M212.8,52.5L216.2,68.1M206.4,65.4L189.1,71.3M203.2,71.9L209.6,90.1M196.7,84.8L176.6,90.1M193.4,91.3L199.1,111.8M186.9,104.2L166.8,112.3M183.5,110.7L187.8,131.7M176.9,123.6L157.4,129.9M173.5,130.1L179.8,148.7M166.8,143.1L149.4,147.3M163.4,149.5L167.9,166.8M239.4,58.1L240.3,73.6M230.4,70.2L212.6,73.3M225.9,76.2L229.3,95.0M216.9,88.1L196.7,90.1M212.5,94.0L214.8,114.4M203.7,105.6L184.2,110.1M199.3,111.4L200.1,130.7M190.6,122.8L173.6,125.5M186.3,128.4L189.2,145.2M264.6,63.4L248.6,66.7M260.2,69.8L264.0,87.1M251.4,82.5L231.5,85.2M247.0,88.8L250.1,109.4M238.2,101.2L217.4,106.9M233.9,107.4L235.6,128.9M225.2,119.8L205.3,123.7M220.9,125.9L224.9,144.8M212.3,138.0L194.5,140.2M208.0,144.0L209.7,156.3M290.7,69.1L275.8,75.4M287.5,76.1L294.9,92.7M281.3,90.0L262.1,97.1M278.3,96.9L285.7,116.0M272.5,110.6L256.3,119.5M269.7,117.3L275.2,133.4M309.1,80.2L291.8,82.8M304.2,87.0L307.1,105.1M294.7,99.9L279.4,103.8M290.0,106.0L290.6,116.5M342.9,83.1L326.5,90.8M340.3,90.1L348.8,107.3M335.3,104.0L315.7,111.9M332.8,111.0L341.3,131.1M328.0,124.8L308.3,136.0M325.5,131.7L333.0,153.1M320.8,145.4L301.0,155.1M318.4,152.2L328.2,171.3M313.8,165.8L295.7,173.4M311.5,172.5L319.0,189.8M307.0,186.0L295.8,192.6M369.6,78.6L375.0,94.5M362.8,91.7L344.2,96.4M359.5,98.2L364.7,117.8M352.8,111.2L332.5,119.2M349.5,117.6L353.8,139.5M342.9,130.5L321.3,137.5M339.6,136.8L346.9,158.1M333.1,149.6L312.3,154.9M329.8,155.9L335.2,175.8M323.4,168.5L306.0,175.5M320.2,174.8L323.9,193.2M392.2,82.4L395.3,98.5M382.7,95.2L363.6,97.1M378.0,101.5L380.3,121.6M368.6,113.9L347.6,118.8M363.9,120.1L364.8,141.6M354.6,132.2L334.2,135.4M349.9,138.2L353.1,157.6M340.6,150.1L322.8,151.5M336.0,156.0L337.1,168.3M415.3,85.2L399.7,85.1M409.6,91.3L409.7,108.9M398.2,103.2L378.9,105.4M392.6,109.1L391.2,128.1M381.5,120.5L365.4,121.0M376.0,126.0L376.5,137.2M447.4,87.8L431.1,92.5M443.8,94.5L449.1,112.1M436.7,108.0L417.6,116.2M433.1,114.7L438.0,135.8M426.0,127.9L404.7,135.5M422.5,134.5L430.4,155.8M415.4,147.7L394.4,153.6M411.9,154.2L417.9,174.4M405.0,167.1L387.6,174.5M401.5,173.6L405.6,191.9M468.2,95.4L451.7,103.1M464.9,102.1L469.6,120.9M458.1,115.4L438.1,122.9M454.8,121.9L462.8,142.5M448.0,135.0L426.3,141.4M444.6,141.5L451.3,163.1M437.9,154.4L418.0,163.1M434.5,160.8L439.2,181.1M427.8,173.4L410.1,179.7M424.4,179.7L430.9,197.3M491.8,95.0L474.4,96.0M487.1,100.9L488.5,119.7M477.7,112.8L457.5,116.3M472.8,118.7L472.5,139.2M463.0,130.5L444.0,132.2M458.1,136.3L459.8,154.1M448.0,148.0L436.2,148.0" stroke="#29573a" stroke-width="3.1"/>
+    <path d="M87.7,22.9L70.6,23.0M82.5,27.7L80.0,46.1M72.1,37.3L51.1,36.3M67.0,42.2L67.1,64.1M56.8,51.8L34.2,49.2M51.7,56.5L50.5,79.1M41.7,66.1L20.3,66.6M36.7,70.8L34.4,91.0M26.9,80.3L8.1,79.6M22.0,85.0L22.3,98.0M108.6,35.9L90.3,37.7M104.0,41.7L106.6,61.4M94.8,53.2L73.3,53.7M90.2,58.8L91.5,80.3M81.2,69.9L61.3,72.9M76.8,75.3L76.5,94.1M68.0,86.0L55.6,87.0M133.5,40.5L115.6,43.4M129.1,46.1L132.2,65.5M120.3,57.3L99.9,58.6M115.8,62.8L117.0,82.5M106.6,73.6L89.9,76.5M102.0,79.0L101.6,90.8M165.8,42.8L172.0,58.3M159.4,56.3L141.2,62.0M156.2,63.1L162.5,82.1M149.8,76.7L130.2,85.8M146.6,83.4L152.2,104.9M140.2,97.0L119.1,105.3M137.1,103.8L145.7,124.7M130.8,117.3L109.9,124.0M127.6,124.1L134.4,144.2M121.4,137.7L103.8,146.0M118.2,144.4L123.1,162.6M112.0,158.0L99.9,162.8M190.5,47.6L196.2,63.0M183.4,60.8L164.9,66.0M179.8,67.4L185.6,86.8M172.8,80.5L153.0,88.9M169.2,87.0L173.9,108.1M162.2,100.1L142.7,106.8M158.6,106.6L165.3,125.0M151.5,119.5L134.3,124.2M148.0,126.0L151.4,137.9M212.8,52.5L197.6,57.3M209.6,58.9L215.1,75.3M203.2,71.9L185.7,80.0M199.9,78.4L204.9,97.9M193.4,91.3L173.5,98.9M190.1,97.8L198.1,117.8M183.5,110.7L163.0,116.9M180.2,117.2L186.6,137.2M173.5,130.1L155.6,138.1M170.2,136.6L174.5,154.8M163.4,149.5L146.6,155.7M160.0,156.0L164.4,167.6M239.4,58.1L224.1,60.4M234.9,64.2L237.6,80.8M225.9,76.2L206.9,77.7M221.4,82.2L223.2,101.9M212.5,94.0L192.4,98.2M208.1,99.8L208.6,120.2M199.3,111.4L180.2,114.0M194.9,117.1L197.7,135.3M186.3,128.4L169.3,129.6M182.0,134.0L183.0,145.7M260.2,69.8L242.6,71.9M255.8,76.1L258.2,94.9M247.0,88.8L226.8,93.8M242.6,95.0L243.9,116.4M233.9,107.4L212.7,111.2M229.6,113.6L233.5,134.3M220.9,125.9L201.7,127.9M216.6,131.9L218.8,149.9M208.0,144.0L195.9,146.9M287.5,76.1L270.3,81.8M284.3,83.1L290.9,101.6M278.3,96.9L260.0,106.2M275.3,103.8L281.1,122.7M269.7,117.3L254.2,124.3M267.0,124.0L272.1,134.6M314.0,73.2L316.4,88.5M304.2,87.0L286.5,91.5M299.4,93.6L300.4,111.2M290.0,106.0L279.6,107.6M345.4,76.0L352.5,91.3M340.3,90.1L324.0,100.2M337.8,97.1L345.2,116.0M332.8,111.0L313.6,121.3M330.4,117.9L341.3,137.4M325.5,131.7L304.9,141.2M323.2,138.6L332.9,158.8M318.4,152.2L300.4,163.7M316.1,159.0L323.9,178.1M311.5,172.5L295.1,181.7M309.2,179.3L318.6,195.5M369.6,78.6L354.2,85.5M366.2,85.1L370.5,102.7M359.5,98.2L340.5,105.3M356.1,104.7L363.8,124.4M349.5,117.6L328.1,124.0M346.1,124.0L353.0,145.6M339.6,136.8L319.1,146.1M336.3,143.2L341.6,164.6M329.8,155.9L310.5,163.2M326.6,162.2L333.8,180.5M320.2,174.8L302.2,180.2M317.0,181.0L321.0,193.4M392.2,82.4L375.9,83.8M387.5,88.8L389.2,106.6M378.0,101.5L358.2,105.7M373.3,107.7L373.8,128.8M363.9,120.1L342.5,123.0M359.2,126.2L362.4,147.2M349.9,138.2L330.4,139.5M345.3,144.2L346.6,162.5M336.0,156.0L323.8,158.3M409.6,91.3L392.1,93.1M403.9,97.3L402.3,116.2M392.6,109.1L373.6,109.5M387.1,114.8L387.6,132.7M376.0,126.0L364.9,125.3M443.8,94.5L426.8,101.5M440.2,101.3L444.2,120.5M433.1,114.7L412.6,121.5M429.6,121.3L436.9,142.3M422.5,134.5L400.5,140.2M419.0,141.1L424.9,162.7M411.9,154.2L392.4,162.1M408.4,160.7L412.4,180.3M401.5,173.6L383.6,179.4M398.0,180.0L402.2,192.3M471.6,88.7L475.5,105.2M464.9,102.1L446.6,108.6M461.5,108.8L468.6,128.0M454.8,121.9L433.5,127.8M451.4,128.5L457.7,150.1M444.6,141.5L423.8,150.2M441.2,147.9L445.9,169.7M434.5,160.8L414.7,167.4M431.1,167.1L437.7,185.8M424.4,179.7L406.2,184.4M421.0,186.0L424.4,198.6M496.4,89.0L497.4,104.8M487.1,100.9L468.5,104.0M482.4,106.9L485.9,126.4M472.8,118.7L452.4,120.3M468.0,124.6L469.7,144.6M458.1,136.3L440.6,139.7M453.1,142.2L453.1,159.2" stroke="#356b49" stroke-width="2.9"/>
+    <path d="M93,18Q56,52 22,85M118,24Q92,57 68,86M142,29Q123,55 102,79M169,36Q140,97 112,158M194,41Q171,84 148,126M216,46Q189,101 160,156M244,52Q212,95 182,134M269,57Q238,102 208,144M294,62Q279,94 267,124M319,66Q304,88 290,106M348,69Q326,129 307,186M373,72Q344,128 317,181M397,76Q366,118 336,156M421,79Q398,104 376,126M451,81Q424,132 398,180M475,82Q448,136 421,186M501,83Q476,116 448,148" stroke="#5c3f2e" stroke-width="2.1"/>
+  </g>
+  <g stroke="#241a15" stroke-width="2.6" stroke-linecap="round">
+    <line x1="289" y1="60" x2="291" y2="77"/>
+    <line x1="302" y1="61" x2="302" y2="76"/>
+  </g>
+  <path d="M77,13 Q230,49 385,73 T513,82" fill="none" stroke="#5c3f2e" stroke-width="7.4" stroke-linecap="round"/>
+  <g id="robin">
+    <polygon points="255,21 268,17.5 268,24.5" fill="#1e1917"/>
+    <path d="M266,24 C264,11 272,3.5 282,4 C290,4.5 295,10 296.5,16.5 C313,15.5 327.5,25.5 327.5,40.5 C327.5,56.5 313,65.5 294,65 C276,64.5 265,52 265,37 C265,32 265.5,27.5 266,24 Z" fill="#8c6647"/>
+    <path d="M299,32 C308,38 310,49 304,57 C298,63 287,64 278,59 C286,58 295,52 298,42 Z" fill="#f2e0cd"/>
+    <path d="M266.5,29 C264,42 269,56 282,60 C295,62 302,48 301,34 C300.5,28 298,24 295,22 C289,29 276,33 266.5,29 Z" fill="#e65119"/>
+    <path d="M266.5,25 C265,14 271.5,5 281,5 C288.5,5 293.5,10.5 294,17.5 C292,25 282,30.5 271,29.5 C268.5,29.2 267,27.5 266.5,25 Z" fill="#e65119"/>
+    <path d="M269,29.5 C279,32.5 290,28.5 296,21.5 C294.5,25.5 286,34 273,32 Z" fill="#9e6e49" opacity="0.55"/>
+    <circle cx="279.5" cy="14.2" r="3.3" fill="#191412"/>
+  </g>
+      </symbol>
+
+      <!-- TfW Bottom Card Track Pill -->
+      <symbol id="tfw-track" viewBox="0 0 398 34">
+        <rect x="1" y="1" width="396" height="32" rx="16" ry="16" fill="#ffffff" stroke="#47494d" stroke-width="1.45"/>
+        <circle cx="17" cy="17" r="11.6" fill="#ffffff" stroke="#c81e2c" stroke-width="1.35"/>
+        <path d="M13.6,12.7 H20.4 V14.25 H17.9 V21.7 H16.1 V14.25 H13.6 Z" fill="#c81e2c"/>
+        <circle cx="381" cy="17" r="11.8" fill="#df101b"/>
+        <g fill="#ffffff">
+          <path d="M376.1,10.2 C376.1,9.3 376.9,8.7 377.9,8.7 H384.1 C385.1,8.7 385.9,9.3 385.9,10.2 V19.3 C385.9,20.3 385.1,21.0 384.1,21.0 H377.9 C376.9,21.0 376.1,20.3 376.1,19.3 Z M377.6,11.1 V15.3 H384.4 V11.1 Z M378.5,18.9 A1.05,1.05 0 1,0 378.5,16.8 A1.05,1.05 0 1,0 378.5,18.9 Z M383.5,18.9 A1.05,1.05 0 1,0 383.5,16.8 A1.05,1.05 0 1,0 383.5,18.9 Z" fill-rule="evenodd"/>
+          <path d="M377.8,21.1 L375.8,24.4 H377.5 L379.2,21.6 H382.8 L384.5,24.4 H386.2 L384.2,21.1 Z"/>
+        </g>
+      </symbol>
+
+      <!-- Welsh QR Code: https://www.trc.cymru/cynllun-teithio-am-ddim-yr-wyl -->
+      <symbol id="qr-cy" viewBox="0 0 33 33">
+        <rect width="33" height="33" fill="#ffffff"/>
+        <path d="M0,0h7v1h-7zM9,0h5v1h-5zM17,0h3v1h-3zM22,0h2v1h-2zM26,0h7v1h-7zM0,1h1v1h-1zM6,1h1v1h-1zM12,1h4v1h-4zM17,1h1v1h-1zM20,1h3v1h-3zM24,1h1v1h-1zM26,1h1v1h-1zM32,1h1v1h-1zM0,2h1v1h-1zM2,2h3v1h-3zM6,2h1v1h-1zM8,2h2v1h-2zM12,2h2v1h-2zM16,2h3v1h-3zM20,2h3v1h-3zM26,2h1v1h-1zM28,2h3v1h-3zM32,2h1v1h-1zM0,3h1v1h-1zM2,3h3v1h-3zM6,3h1v1h-1zM8,3h2v1h-2zM12,3h1v1h-1zM14,3h1v1h-1zM16,3h1v1h-1zM24,3h1v1h-1zM26,3h1v1h-1zM28,3h3v1h-3zM32,3h1v1h-1zM0,4h1v1h-1zM2,4h3v1h-3zM6,4h1v1h-1zM8,4h1v1h-1zM12,4h2v1h-2zM15,4h1v1h-1zM17,4h2v1h-2zM21,4h1v1h-1zM23,4h1v1h-1zM26,4h1v1h-1zM28,4h3v1h-3zM32,4h1v1h-1zM0,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM10,5h1v1h-1zM12,5h1v1h-1zM14,5h4v1h-4zM26,5h1v1h-1zM32,5h1v1h-1zM0,6h7v1h-7zM8,6h1v1h-1zM10,6h1v1h-1zM12,6h1v1h-1zM14,6h1v1h-1zM16,6h1v1h-1zM18,6h1v1h-1zM20,6h1v1h-1zM22,6h1v1h-1zM24,6h1v1h-1zM26,6h7v1h-7zM8,7h1v1h-1zM14,7h2v1h-2zM20,7h2v1h-2zM24,7h1v1h-1zM0,8h1v1h-1zM2,8h5v1h-5zM9,8h1v1h-1zM11,8h5v1h-5zM17,8h1v1h-1zM19,8h2v1h-2zM22,8h2v1h-2zM26,8h5v1h-5zM0,9h1v1h-1zM2,9h1v1h-1zM7,9h1v1h-1zM11,9h2v1h-2zM14,9h1v1h-1zM16,9h1v1h-1zM18,9h3v1h-3zM23,9h1v1h-1zM26,9h2v1h-2zM29,9h4v1h-4zM4,10h6v1h-6zM11,10h1v1h-1zM15,10h2v1h-2zM18,10h1v1h-1zM21,10h2v1h-2zM24,10h1v1h-1zM28,10h1v1h-1zM30,10h2v1h-2zM2,11h2v1h-2zM5,11h1v1h-1zM7,11h1v1h-1zM9,11h2v1h-2zM12,11h1v1h-1zM14,11h3v1h-3zM19,11h1v1h-1zM21,11h3v1h-3zM25,11h1v1h-1zM28,11h4v1h-4zM0,12h2v1h-2zM3,12h2v1h-2zM6,12h1v1h-1zM8,12h1v1h-1zM10,12h1v1h-1zM12,12h1v1h-1zM15,12h1v1h-1zM18,12h1v1h-1zM22,12h4v1h-4zM27,12h3v1h-3zM32,12h1v1h-1zM0,13h1v1h-1zM2,13h1v1h-1zM5,13h1v1h-1zM7,13h1v1h-1zM10,13h2v1h-2zM14,13h3v1h-3zM19,13h5v1h-5zM26,13h1v1h-1zM29,13h4v1h-4zM0,14h1v1h-1zM2,14h1v1h-1zM4,14h3v1h-3zM8,14h2v1h-2zM14,14h1v1h-1zM17,14h2v1h-2zM20,14h1v1h-1zM24,14h3v1h-3zM30,14h2v1h-2zM0,15h3v1h-3zM5,15h1v1h-1zM14,15h1v1h-1zM16,15h1v1h-1zM21,15h2v1h-2zM25,15h2v1h-2zM28,15h3v1h-3zM6,16h1v1h-1zM10,16h5v1h-5zM16,16h2v1h-2zM19,16h2v1h-2zM24,16h2v1h-2zM27,16h2v1h-2zM32,16h1v1h-1zM0,17h1v1h-1zM2,17h4v1h-4zM7,17h1v1h-1zM10,17h2v1h-2zM13,17h2v1h-2zM16,17h2v1h-2zM19,17h2v1h-2zM23,17h5v1h-5zM29,17h2v1h-2zM32,17h1v1h-1zM1,18h1v1h-1zM5,18h6v1h-6zM12,18h2v1h-2zM15,18h1v1h-1zM17,18h1v1h-1zM20,18h2v1h-2zM25,18h4v1h-4zM30,18h2v1h-2zM0,19h3v1h-3zM4,19h1v1h-1zM7,19h1v1h-1zM9,19h1v1h-1zM15,19h4v1h-4zM20,19h4v1h-4zM25,19h1v1h-1zM27,19h5v1h-5zM3,20h2v1h-2zM6,20h1v1h-1zM11,20h1v1h-1zM13,20h1v1h-1zM16,20h1v1h-1zM19,20h2v1h-2zM22,20h1v1h-1zM24,20h1v1h-1zM27,20h3v1h-3zM31,20h1v1h-1zM0,21h4v1h-4zM9,21h1v1h-1zM12,21h1v1h-1zM15,21h1v1h-1zM17,21h4v1h-4zM22,21h2v1h-2zM26,21h2v1h-2zM32,21h1v1h-1zM0,22h1v1h-1zM2,22h1v1h-1zM5,22h3v1h-3zM9,22h2v1h-2zM12,22h5v1h-5zM18,22h1v1h-1zM20,22h1v1h-1zM22,22h1v1h-1zM24,22h2v1h-2zM28,22h1v1h-1zM30,22h2v1h-2zM0,23h1v1h-1zM2,23h4v1h-4zM7,23h3v1h-3zM11,23h1v1h-1zM13,23h3v1h-3zM19,23h3v1h-3zM25,23h2v1h-2zM28,23h3v1h-3zM0,24h1v1h-1zM3,24h1v1h-1zM6,24h2v1h-2zM9,24h1v1h-1zM13,24h3v1h-3zM17,24h1v1h-1zM22,24h1v1h-1zM24,24h5v1h-5zM31,24h1v1h-1zM8,25h3v1h-3zM14,25h1v1h-1zM16,25h1v1h-1zM18,25h4v1h-4zM23,25h2v1h-2zM28,25h1v1h-1zM30,25h1v1h-1zM32,25h1v1h-1zM0,26h7v1h-7zM15,26h1v1h-1zM18,26h1v1h-1zM20,26h1v1h-1zM23,26h2v1h-2zM26,26h1v1h-1zM28,26h1v1h-1zM30,26h2v1h-2zM0,27h1v1h-1zM6,27h1v1h-1zM8,27h3v1h-3zM12,27h1v1h-1zM14,27h3v1h-3zM21,27h1v1h-1zM23,27h2v1h-2zM28,27h3v1h-3zM0,28h1v1h-1zM2,28h3v1h-3zM6,28h1v1h-1zM8,28h5v1h-5zM14,28h1v1h-1zM18,28h3v1h-3zM24,28h6v1h-6zM31,28h1v1h-1zM0,29h1v1h-1zM2,29h3v1h-3zM6,29h1v1h-1zM8,29h2v1h-2zM11,29h7v1h-7zM19,29h3v1h-3zM23,29h1v1h-1zM25,29h1v1h-1zM28,29h1v1h-1zM31,29h2v1h-2zM0,30h1v1h-1zM2,30h3v1h-3zM6,30h1v1h-1zM8,30h1v1h-1zM13,30h2v1h-2zM17,30h1v1h-1zM20,30h1v1h-1zM23,30h5v1h-5zM29,30h2v1h-2zM0,31h1v1h-1zM6,31h1v1h-1zM9,31h2v1h-2zM12,31h2v1h-2zM16,31h1v1h-1zM18,31h1v1h-1zM20,31h3v1h-3zM25,31h2v1h-2zM28,31h3v1h-3zM0,32h7v1h-7zM8,32h3v1h-3zM13,32h2v1h-2zM17,32h1v1h-1zM19,32h2v1h-2zM22,32h4v1h-4zM27,32h1v1h-1zM31,32h1v1h-1z" fill="#000000"/>
+      </symbol>
+
+      <!-- English QR Code: https://www.tfw.wales/festive-free-travel-scheme -->
+      <symbol id="qr-en" viewBox="0 0 33 33">
+        <rect width="33" height="33" fill="#ffffff"/>
+        <path d="M0,0h7v1h-7zM11,0h3v1h-3zM17,0h3v1h-3zM23,0h1v1h-1zM26,0h7v1h-7zM0,1h1v1h-1zM6,1h1v1h-1zM9,1h1v1h-1zM12,1h6v1h-6zM20,1h2v1h-2zM24,1h1v1h-1zM26,1h1v1h-1zM32,1h1v1h-1zM0,2h1v1h-1zM2,2h3v1h-3zM6,2h1v1h-1zM8,2h4v1h-4zM13,2h1v1h-1zM15,2h5v1h-5zM21,2h1v1h-1zM26,2h1v1h-1zM28,2h3v1h-3zM32,2h1v1h-1zM0,3h1v1h-1zM2,3h3v1h-3zM6,3h1v1h-1zM8,3h2v1h-2zM11,3h2v1h-2zM14,3h3v1h-3zM20,3h1v1h-1zM22,3h1v1h-1zM24,3h1v1h-1zM26,3h1v1h-1zM28,3h3v1h-3zM32,3h1v1h-1zM0,4h1v1h-1zM2,4h3v1h-3zM6,4h1v1h-1zM8,4h2v1h-2zM12,4h2v1h-2zM15,4h1v1h-1zM17,4h2v1h-2zM21,4h1v1h-1zM23,4h1v1h-1zM26,4h1v1h-1zM28,4h3v1h-3zM32,4h1v1h-1zM0,5h1v1h-1zM6,5h1v1h-1zM8,5h3v1h-3zM12,5h1v1h-1zM14,5h4v1h-4zM20,5h1v1h-1zM22,5h1v1h-1zM26,5h1v1h-1zM32,5h1v1h-1zM0,6h7v1h-7zM8,6h1v1h-1zM10,6h1v1h-1zM12,6h1v1h-1zM14,6h1v1h-1zM16,6h1v1h-1zM18,6h1v1h-1zM20,6h1v1h-1zM22,6h1v1h-1zM24,6h1v1h-1zM26,6h7v1h-7zM8,7h2v1h-2zM11,7h2v1h-2zM14,7h2v1h-2zM21,7h1v1h-1zM23,7h2v1h-2zM0,8h1v1h-1zM2,8h5v1h-5zM10,8h1v1h-1zM13,8h3v1h-3zM17,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM26,8h5v1h-5zM0,9h1v1h-1zM2,9h2v1h-2zM7,9h2v1h-2zM10,9h1v1h-1zM16,9h1v1h-1zM18,9h6v1h-6zM26,9h2v1h-2zM29,9h2v1h-2zM32,9h1v1h-1zM0,10h1v1h-1zM3,10h2v1h-2zM6,10h1v1h-1zM12,10h1v1h-1zM15,10h1v1h-1zM18,10h1v1h-1zM20,10h3v1h-3zM24,10h2v1h-2zM28,10h1v1h-1zM30,10h2v1h-2zM0,11h2v1h-2zM4,11h1v1h-1zM7,11h2v1h-2zM11,11h1v1h-1zM14,11h1v1h-1zM16,11h1v1h-1zM20,11h4v1h-4zM26,11h1v1h-1zM28,11h4v1h-4zM0,12h1v1h-1zM2,12h2v1h-2zM5,12h2v1h-2zM11,12h2v1h-2zM15,12h1v1h-1zM18,12h1v1h-1zM22,12h4v1h-4zM28,12h2v1h-2zM31,12h1v1h-1zM0,13h1v1h-1zM4,13h1v1h-1zM7,13h1v1h-1zM9,13h1v1h-1zM11,13h1v1h-1zM14,13h3v1h-3zM20,13h2v1h-2zM23,13h1v1h-1zM26,13h1v1h-1zM29,13h4v1h-4zM0,14h3v1h-3zM5,14h3v1h-3zM10,14h1v1h-1zM13,14h2v1h-2zM17,14h1v1h-1zM19,14h1v1h-1zM22,14h1v1h-1zM25,14h2v1h-2zM29,14h3v1h-3zM3,15h1v1h-1zM8,15h2v1h-2zM11,15h2v1h-2zM16,15h1v1h-1zM18,15h10v1h-10zM30,15h1v1h-1zM0,16h2v1h-2zM3,16h1v1h-1zM5,16h2v1h-2zM8,16h2v1h-2zM11,16h1v1h-1zM13,16h2v1h-2zM16,16h2v1h-2zM19,16h1v1h-1zM24,16h2v1h-2zM27,16h2v1h-2zM32,16h1v1h-1zM0,17h6v1h-6zM7,17h3v1h-3zM11,17h1v1h-1zM13,17h2v1h-2zM16,17h5v1h-5zM23,17h5v1h-5zM29,17h2v1h-2zM32,17h1v1h-1zM0,18h1v1h-1zM5,18h3v1h-3zM12,18h6v1h-6zM21,18h2v1h-2zM25,18h1v1h-1zM27,18h2v1h-2zM30,18h2v1h-2zM2,19h1v1h-1zM10,19h3v1h-3zM14,19h2v1h-2zM17,19h2v1h-2zM20,19h4v1h-4zM25,19h1v1h-1zM27,19h4v1h-4zM32,19h1v1h-1zM1,20h1v1h-1zM4,20h1v1h-1zM6,20h1v1h-1zM8,20h2v1h-2zM11,20h1v1h-1zM13,20h1v1h-1zM16,20h1v1h-1zM19,20h2v1h-2zM22,20h1v1h-1zM25,20h1v1h-1zM27,20h3v1h-3zM0,21h3v1h-3zM4,21h1v1h-1zM8,21h1v1h-1zM10,21h1v1h-1zM12,21h4v1h-4zM18,21h1v1h-1zM23,21h1v1h-1zM26,21h1v1h-1zM29,21h1v1h-1zM32,21h1v1h-1zM0,22h1v1h-1zM2,22h1v1h-1zM4,22h1v1h-1zM6,22h1v1h-1zM10,22h1v1h-1zM14,22h3v1h-3zM20,22h1v1h-1zM22,22h1v1h-1zM25,22h1v1h-1zM27,22h5v1h-5zM0,23h1v1h-1zM2,23h2v1h-2zM7,23h2v1h-2zM12,23h1v1h-1zM14,23h2v1h-2zM21,23h1v1h-1zM25,23h3v1h-3zM29,23h2v1h-2zM0,24h1v1h-1zM4,24h1v1h-1zM6,24h1v1h-1zM8,24h1v1h-1zM12,24h1v1h-1zM15,24h1v1h-1zM17,24h1v1h-1zM22,24h8v1h-8zM8,25h1v1h-1zM10,25h1v1h-1zM13,25h2v1h-2zM16,25h1v1h-1zM19,25h6v1h-6zM28,25h1v1h-1zM30,25h3v1h-3zM0,26h7v1h-7zM9,26h1v1h-1zM11,26h5v1h-5zM18,26h1v1h-1zM20,26h5v1h-5zM26,26h1v1h-1zM28,26h1v1h-1zM30,26h2v1h-2zM0,27h1v1h-1zM6,27h1v1h-1zM8,27h2v1h-2zM11,27h6v1h-6zM21,27h4v1h-4zM28,27h3v1h-3zM32,27h1v1h-1zM0,28h1v1h-1zM2,28h3v1h-3zM6,28h1v1h-1zM8,28h1v1h-1zM11,28h5v1h-5zM18,28h1v1h-1zM21,28h1v1h-1zM24,28h6v1h-6zM31,28h1v1h-1zM0,29h1v1h-1zM2,29h3v1h-3zM6,29h1v1h-1zM8,29h2v1h-2zM13,29h1v1h-1zM15,29h2v1h-2zM20,29h2v1h-2zM23,29h1v1h-1zM25,29h1v1h-1zM28,29h5v1h-5zM0,30h1v1h-1zM2,30h3v1h-3zM6,30h1v1h-1zM8,30h1v1h-1zM10,30h2v1h-2zM17,30h3v1h-3zM22,30h6v1h-6zM30,30h1v1h-1zM0,31h1v1h-1zM6,31h1v1h-1zM9,31h2v1h-2zM12,31h1v1h-1zM16,31h1v1h-1zM19,31h4v1h-4zM25,31h2v1h-2zM28,31h3v1h-3zM0,32h7v1h-7zM8,32h1v1h-1zM10,32h2v1h-2zM13,32h1v1h-1zM16,32h2v1h-2zM19,32h1v1h-1zM22,32h1v1h-1zM24,32h1v1h-1zM27,32h1v1h-1zM29,32h1v1h-1zM31,32h1v1h-1z" fill="#000000"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
