@@ -9,8 +9,25 @@
   const loadingOverlay = document.getElementById("loading-overlay");
 
   function updateRemainingStock(remaining) {
-    if (!remaining || !setupStockSub) return;
-    setupStockSub.textContent = `${remaining.travelCards} travel cards · ${remaining.vouchers} vouchers remaining`;
+    if (!remaining) return;
+    const total = typeof remaining.generationsTotal === "number" ? remaining.generationsTotal : 50;
+    const left = typeof remaining.generationsRemaining === "number"
+      ? remaining.generationsRemaining
+      : Math.min(Math.floor((remaining.travelCards || 0) / 3), remaining.vouchers || 0);
+    const pct = total > 0 ? Math.max(0, Math.min(100, (left / total) * 100)) : 0;
+
+    if (genRemainingEl) genRemainingEl.textContent = String(left);
+    if (genTotalEl) genTotalEl.textContent = String(total);
+    if (genBarFill) genBarFill.style.width = `${pct}%`;
+
+    if (setupStockSub) {
+      setupStockSub.textContent = `${remaining.travelCards} travel cards · ${remaining.vouchers} vouchers available`;
+    }
+
+    if (btnGenerate) {
+      btnGenerate.disabled = left <= 0;
+      btnGenerate.textContent = left <= 0 ? "Limit reached (0 remaining)" : "Generate";
+    }
   }
 
   // Step 1: Login
@@ -24,6 +41,10 @@
   // Step 2: Setup
   const setupForm = document.getElementById("setup-form");
   const setupStockSub = document.getElementById("setup-stock-sub");
+  const genRemainingEl = document.getElementById("gen-remaining");
+  const genTotalEl = document.getElementById("gen-total");
+  const genBarFill = document.getElementById("gen-bar-fill");
+  const btnGenerate = document.getElementById("btn-generate");
   const inputRecipientName = document.getElementById("input-recipient-name");
   const setupError = document.getElementById("setup-error");
   const btnToggleAll = document.getElementById("btn-toggle-all");
@@ -79,8 +100,25 @@
   }
 
   function updateRemainingStock(remaining) {
-    if (!remaining || !setupStockSub) return;
-    setupStockSub.textContent = `${remaining.travelCards} travel cards · ${remaining.vouchers} vouchers remaining`;
+    if (!remaining) return;
+    const total = typeof remaining.generationsTotal === "number" ? remaining.generationsTotal : 50;
+    const left = typeof remaining.generationsRemaining === "number"
+      ? remaining.generationsRemaining
+      : Math.min(Math.floor((remaining.travelCards || 0) / 3), remaining.vouchers || 0);
+    const pct = total > 0 ? Math.max(0, Math.min(100, (left / total) * 100)) : 0;
+
+    if (genRemainingEl) genRemainingEl.textContent = String(left);
+    if (genTotalEl) genTotalEl.textContent = String(total);
+    if (genBarFill) genBarFill.style.width = `${pct}%`;
+
+    if (setupStockSub) {
+      setupStockSub.textContent = `${remaining.travelCards} travel cards · ${remaining.vouchers} vouchers available`;
+    }
+
+    if (btnGenerate) {
+      btnGenerate.disabled = left <= 0;
+      btnGenerate.textContent = left <= 0 ? "Limit reached (0 remaining)" : "Generate";
+    }
   }
 
   // Step 1: Login
